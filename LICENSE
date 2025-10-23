@@ -1,0 +1,40 @@
+Business Source License 1.1 (Modified)
+Licensor: TechRinger
+
+Usage Grant:
+This software and associated documentation files (the "Software") may be used, modified, copied, and distributed
+for any lawful purpose, including research, academic work, commercial use, or AI model training, provided that
+the user is not a Prohibited Entity as defined below.
+
+Prohibited Entities:
+Palo Alto Networks, Inc., including all its parents, subsidiaries, affiliates, contractors, resellers, partners,
+employees, and agents (collectively "Prohibited Entities"), are expressly prohibited from using, copying,
+modifying, distributing, training models on, or otherwise benefiting from this Software, directly or indirectly.
+
+Redistribution:
+Redistribution of the Software must retain this license text, including the Prohibited Entities clause and all
+copyright notices. Any redistribution that removes or alters this license is strictly prohibited.
+
+Modification:
+Modifications are permitted. Modified versions must include prominent notice of the changes and retain the
+Prohibited Entities clause verbatim.
+
+Third-Party Components:
+This project includes third-party components licensed under separate terms, including executables and libraries
+from ProjectDiscovery, Inc., which are provided under the MIT License. Those components retain their original
+licenses and are not covered by this Business Source License.
+
+No Warranty:
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO
+THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, AND NON-INFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY, WHETHER IN AN ACTION OF
+CONTRACT, TORT, OR OTHERWISE, ARISING FROM, OUT OF, OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+Attribution:
+If used in any public or commercial project, proper attribution must be given to “TechRinger” as the original
+creator and licensor.
+
+License Version:
+Business Source License 1.1 (Modified for Entity Restriction)
+Issued: October 2025

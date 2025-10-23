@@ -1,0 +1,60 @@
+/**
+ * For more details on how to configure Wrangler, refer to:
+ * https://developers.cloudflare.com/workers/wrangler/configuration/
+ */
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "security-scanner",
+  "main": "src/index.ts",
+  "compatibility_date": "2025-10-20",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+  },
+  /**
+   * Custom domain configuration
+   * - Set "custom_domain": true and update "pattern" to your domain (e.g., "scanner.yourdomain.com")
+   * - Or set "custom_domain": false to use workers.dev subdomain
+   * - The setup.sh script can configure this for you
+   */
+  "routes": [
+    {
+      "pattern": "CHANGE-ME",
+      "custom_domain": true
+    }
+  ],
+  /**
+   * Environment variables for local development
+   * For production, use: wrangler secret put SCANNER_BEARER_TOKEN
+   */
+  "vars": {
+    // Authentication settings
+    "SCANNER_REQUIRE_AUTH": "true", // Set to "false" to disable all authentication
+    "SCANNER_BEARER_TOKEN": "your-secret-bearer-token-here", // Change this!
+    "SCANNER_WHITELIST_IPS": "192.168.1.100,10.0.0.50", // Comma-separated IPs that bypass token auth
+    // Container-level settings (passed to scanner container)
+    "ALLOWED_DOMAINS": "yourdomain.com,*.yournetwork.local" // Domains allowed for scanning
+  },
+  "containers": [
+    {
+      "class_name": "SecurityScannerContainer",
+      "image": "./containers/security-scanner/Dockerfile",
+      "max_instances": 2,
+      "name": "security-scanner-container",
+    },
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "class_name": "SecurityScannerContainer",
+        "name": "SECURITY_SCANNER",
+      },
+    ],
+  },
+  "migrations": [
+    {
+      "new_sqlite_classes": ["SecurityScannerContainer"],
+      "tag": "v1",
+    },
+  ],
+}
