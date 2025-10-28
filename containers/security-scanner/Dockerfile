@@ -28,6 +28,14 @@ COPY ./app /code/app
 COPY executables /usr/local/go/bin
 RUN nuclei -update-templates
 
+# Create non-root user
+RUN addgroup -g 1000 appuser && \
+    adduser -D -u 1000 -G appuser appuser && \
+    chown -R appuser:appuser /code
+
+# Switch to non-root user
+USER appuser
+
 EXPOSE 8082
 
 CMD ["fastapi", "run", "app/main.py", "--port", "8082"]

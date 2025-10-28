@@ -50,8 +50,8 @@ The application consists of:
 
 - **Port**: 8082
 - **Max Instances**: 2 (configurable)
-- **Sleep After**: 1 minute of inactivity
-- **Base Image**: Python 3.12-alpine with Go 1.24 toolchain
+- **Sleep After**: 5 minutes of inactivity (configurable)
+- **Base Image**: Python 3.12-alpine with toolchain
 
 ### Installed Security Tools
 

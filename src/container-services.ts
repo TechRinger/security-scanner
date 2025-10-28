@@ -14,7 +14,17 @@ import { Container } from "@cloudflare/containers";
 export class SecurityScannerContainer extends Container<Env> {
   defaultPort = 8082;
   sleepAfter = "5m"; // Hibernate after 5 minutes of inactivity
+  override onStart() {
+    console.log('Container successfully started');
+  }
 
+  override onStop() {
+    console.log('Container successfully shut down');
+  }
+
+  override onError(error: unknown) {
+    console.log('Container error:', error);
+  }
   /**
    * Get environment variables to inject into the container
    * ALLOWED_DOMAINS is passed from the Worker's environment configuration

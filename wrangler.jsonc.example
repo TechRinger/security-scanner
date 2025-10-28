@@ -41,6 +41,7 @@
       "image": "./containers/security-scanner/Dockerfile",
       "max_instances": 2,
       "name": "security-scanner-container",
+      "instance_type": "basic"
     },
   ],
   "durable_objects": {

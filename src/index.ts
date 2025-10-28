@@ -1,6 +1,7 @@
 import { Hono } from "hono";
 import { getContainer, getRandom } from "@cloudflare/containers";
 import { authMiddleware } from "./middleware";
+import { request } from "http";
 
 export const App = new Hono<{ Bindings: Env }>();
 export { SecurityScannerContainer } from "@/container-services";
@@ -49,9 +50,6 @@ App.get("/info", authMiddleware, (c) => {
   });
 });
 
-// =============================================================================
-// Protected Scanner Endpoints (require authentication)
-// =============================================================================
 
 /**
  * Enumerate subdomains and probe HTTP endpoints
@@ -71,10 +69,6 @@ App.post("/nuclei/scan", authMiddleware, async (c) => {
   return await containerService.fetch(c.req.raw);
 });
 
-// =============================================================================
-// Public Information Endpoints (no authentication required)
-// =============================================================================
-
 /**
  * Get tool version information and configuration
  * Example of URL rewrite: /scanner/info -> /tools/version
@@ -83,10 +77,6 @@ App.get("/scanner/info", authMiddleware,async (c) => {
   const containerService = getContainer(c.env.SECURITY_SCANNER);
   return await containerService.fetch("https://scanner/tools/version");
 });
-
-// =============================================================================
-// Documentation Endpoints (public - no authentication required)
-// =============================================================================
 
 /**
  * FastAPI Swagger UI documentation
